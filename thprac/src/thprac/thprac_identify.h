@@ -135,6 +135,7 @@ enum ThVersionArrOffset {
     VER_TH06NC,
     VER_TH06NC_STEAM,
     VER_TH06NC_STEAM_27253772,
+    VER_TH06NC_STEAM_27438036,
     VER_MAX,
 };
 

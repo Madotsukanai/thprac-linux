@@ -3672,11 +3672,11 @@ DWORD WINAPI start(void*) {
     new(shared) Shared();
     shared->language=launchOptions.language;
     shared->practiceEnabled=launchOptions.practice;
-    auto build=(launchOptions.build>=1&&launchOptions.build<=3)?(GameBuild)launchOptions.build:identifyBuild(executablePath());
+    auto build=(launchOptions.build>=1&&launchOptions.build<=4)?(GameBuild)launchOptions.build:identifyBuild(executablePath());
     DiagLogf("build=%u",(unsigned)build);
     if(build==GameBuild::Unsupported) {status.error=1;message(L"游戏版本不匹配：当前 EXE 尚未适配");sync();return 3;}
     if(build==GameBuild::Steam25306795)Rva::UseSteam25306795();
-    if(build==GameBuild::Steam27253772)Rva::UseSteam27253772();
+    if(build==GameBuild::Steam27253772 || build==GameBuild::Steam27438036)Rva::UseSteam27253772();
     gGameBuild=build;
     if(MH_Initialize()!=MH_OK) {status.error=2;message(L"初始化钩子失败");sync();DiagLog("mh init fail");return 4;}
     struct Hook {uintptr_t rva;void* target;void** original;};
